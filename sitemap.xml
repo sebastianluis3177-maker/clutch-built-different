@@ -8,10 +8,11 @@
   <url><loc>https://clutchbuiltdifferent.com/build-log/no-stripe-new-plan.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://clutchbuiltdifferent.com/build-log/drop-001.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://clutchbuiltdifferent.com/build-log/packaging.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://clutchbuiltdifferent.com/faq.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://clutchbuiltdifferent.com/cart.html</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://clutchbuiltdifferent.com/shop.html</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://clutchbuiltdifferent.com/track.html</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://clutchbuiltdifferent.com/shop</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://clutchbuiltdifferent.com/drop-001</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://clutchbuiltdifferent.com/faq</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://clutchbuiltdifferent.com/full-time-job</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://clutchbuiltdifferent.com/privacy</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://clutchbuiltdifferent.com/shipping-returns</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
