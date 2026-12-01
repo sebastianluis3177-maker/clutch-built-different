@@ -13,29 +13,11 @@
 <div id="track-result" class="fine"></div>
 <p class="fine">Can't find it? DM <a href="https://www.instagram.com/clutchny1/" target="_blank" rel="noopener">@clutchny1</a> with your name + size and we'll look it up.</p>
 </main> <footer style="margin:2rem auto;padding:1.5rem;text-align:center;border-top:1px solid #c9b08a;color:#f3ead8;font-size:.9rem"><a href="mailto:clutchbuiltdifferent@gmail.com">clutchbuiltdifferent@gmail.com</a> · <a href="https://www.instagram.com/clutchny1/" target="_blank" rel="noopener noreferrer">Instagram: @clutchny1</a> · Sebastian Gallegos</footer>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const sb = window.supabase.createClient('https://fgnuaxhujvxkfzzcvdqf.supabase.co', 'sb_publishable_ZFbaHvFSBXH1EsMlUe6-2A_r18hQGYz');
-document.getElementById('track-form').addEventListener('submit', async e => {
+document.getElementById('track-form').addEventListener('submit', function(e) {
   e.preventDefault();
-  const email = document.getElementById('track-email').value.trim().toLowerCase();
-  const num = parseInt(document.getElementById('track-num').value, 10);
-  const msg = document.getElementById('track-msg'), out = document.getElementById('track-result');
-  msg.textContent = 'Looking it up…'; out.textContent = '';
-  // Orders are stored by buyer name/email in the admin log; the site looks them up
-  // in Supabase when the tables exist, otherwise it tells you to DM.
-  try {
-    const r = await sb.from('clutch_orders').select('*').order('id', { ascending: true }).limit(100);
-    if (r.error) throw 0;
-    const orders = r.data || [];
-    const o = orders[num - 1];
-    if (!o) { msg.textContent = 'No order #' + num + ' found yet.'; return; }
-    const steps = ['Paid', 'Shipped', 'Delivered'];
-    const idx = steps.indexOf(o.status || 'Paid');
-    msg.className = 'msg ok'; msg.textContent = 'Found it.';
-    out.innerHTML = '<b>Order #' + num + '</b> — ' + o.size + ' — ' + (o.pay || '') + ' — $' + (o.total === undefined ? 35 : o.total) + '<br>Status: <b>' + (o.status || 'Paid') + '</b>' + (o.tracking ? '<br>Tracking: ' + o.tracking : '') + '<br><br>' + steps.map((s, i) => (i <= idx ? '✅ ' : '⬜ ') + s).join('<br>');
-  } catch (_) {
-    msg.className = 'msg'; msg.textContent = "Order tracking isn't synced yet — DM @clutchny1 with your name + size and we'll look it up.";
-  }
+  var msg = document.getElementById('track-msg'), out = document.getElementById('track-result');
+  msg.textContent = "Order tracking lives in the DM for now — DM @clutchny1 with your name + order # and we'll look it up.";
+  out.textContent = '';
 });
 </script></body></html>
