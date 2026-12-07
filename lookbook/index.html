@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lookbook | CLUTCH — Built Different</title>
+<meta name="description" content="The CLUTCH lookbook — shorts, hoodies, zip-ups and tees.">
+<meta property="og:title" content="Lookbook | CLUTCH — Built Different">
+<meta property="og:description" content="The CLUTCH lookbook — shorts, hoodies, zip-ups and tees.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://clutchbuiltdifferent.com/lookbook/">
+<meta property="og:image" content="https://clutchbuiltdifferent.com/products/front.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Lookbook | CLUTCH — Built Different">
+<meta name="twitter:description" content="The CLUTCH lookbook — shorts, hoodies, zip-ups and tees.">
+<meta name="twitter:image" content="https://clutchbuiltdifferent.com/products/front.jpg">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="site"><div class="nav">
+<a class="brand" href="/"><img src="/logo.png" alt="CLUTCH logo">CLUTCH</a>
+<nav><a href="/">Home</a><a href="/shop/">Shop</a><a href="/drop-001/">Drop 001</a><a href="/lookbook/" class="on">Lookbook</a><a href="/drop-002/">Drop 002</a><a href="/size-guide/">Size Guide</a><a href="/track/">Track</a><a href="/faq/">FAQ</a><a href="/full-time-job/">Full Time Job</a></nav>
+<button class="cart-btn" onclick="openDrawer()" id="cart-count">Cart (0)</button>
+</div></header>
+<main><section><div class="wrap">
+<h1>Lookbook</h1>
+<p>21 looks — the shorts, the hoodies, the zip-ups and the tees.</p>
+<div class="filters">
+<button class="on" data-g="" onclick="filterLookbook('',this)">All</button>
+<button data-g="shorts" onclick="filterLookbook('shorts',this)">Shorts</button>
+<button data-g="hoodie" onclick="filterLookbook('hoodie',this)">Hoodies</button>
+<button data-g="zipup" onclick="filterLookbook('zipup',this)">Zip-Ups</button>
+<button data-g="tee" onclick="filterLookbook('tee',this)">Tees</button>
+<select id="color-filter" onchange="filterColor()" aria-label="Filter by color" style="background:#0b0b0b;color:#f3ead8;border:1px solid #c9b08a;padding:8px">
+<option value="">All colors</option><option value="Apricot">Apricot</option><option value="Baby Blue">Baby Blue</option><option value="Black">Black</option><option value="Blue">Blue</option><option value="Brick Red">Brick Red</option><option value="Coffee">Coffee</option><option value="Cream / Tan Map Print">Cream / Tan Map Print</option><option value="Dark Gray">Dark Gray</option><option value="Flower Gray">Flower Gray</option><option value="Haze Blue">Haze Blue</option><option value="Heather Gray">Heather Gray</option><option value="Light Purple">Light Purple</option><option value="Navy Blue">Navy Blue</option><option value="Pink">Pink</option><option value="White">White</option><option value="Wine Red">Wine Red</option>
+</select>
+</div>
+<div class="grid" id="lookbook-grid"><article class="card" data-garment="shorts" data-color="Cream / Tan Map Print">
+<img src="/products/shorts-front.jpg" alt="UES Mesh Shorts — Cream / Tan Map Print" loading="lazy">
+<h3>UES Mesh Shorts</h3><p class="muted">Cream / Tan Map Print</p></article><article class="card" data-garment="shorts" data-color="Cream / Tan Map Print">
+<img src="/products/shorts-back.jpg" alt="UES Mesh Shorts — Cream / Tan Map Print" loading="lazy">
+<h3>UES Mesh Shorts</h3><p class="muted">Cream / Tan Map Print</p></article><article class="card" data-garment="shorts" data-color="Cream / Tan Map Print">
+<img src="/products/shorts-pocket.jpg" alt="UES Mesh Shorts — Cream / Tan Map Print" loading="lazy">
+<h3>UES Mesh Shorts</h3><p class="muted">Cream / Tan Map Print</p></article><article class="card" data-garment="hoodie" data-color="Baby Blue">
+<img src="/products/hoodie-baby-blue.jpg" alt="CLUTCH Boxy Hoodie — Baby Blue" loading="lazy">
+<h3>CLUTCH Boxy Hoodie</h3><p class="muted">Baby Blue</p></article><article class="card" data-garment="hoodie" data-color="Pink">
+<img src="/products/hoodie-pink.jpg" alt="CLUTCH Boxy Hoodie — Pink" loading="lazy">
+<h3>CLUTCH Boxy Hoodie</h3><p class="muted">Pink</p></article><article class="card" data-garment="hoodie" data-color="Heather Gray">
+<img src="/products/hoodie-heather-gray.jpg" alt="CLUTCH Boxy Hoodie — Heather Gray" loading="lazy">
+<h3>CLUTCH Boxy Hoodie</h3><p class="muted">Heather Gray</p></article><article class="card" data-garment="hoodie" data-color="Brick Red">
+<img src="/products/hoodie-brick-red.jpg" alt="CLUTCH Boxy Hoodie — Brick Red" loading="lazy">
+<h3>CLUTCH Boxy Hoodie</h3><p class="muted">Brick Red</p></article><article class="card" data-garment="hoodie" data-color="Black">
+<img src="/products/hoodie-black.jpg" alt="CLUTCH Boxy Hoodie — Black" loading="lazy">
+<h3>CLUTCH Boxy Hoodie</h3><p class="muted">Black</p></article><article class="card" data-garment="hoodie" data-color="White">
+<img src="/products/hoodie-white.jpg" alt="CLUTCH Boxy Hoodie — White" loading="lazy">
+<h3>CLUTCH Boxy Hoodie</h3><p class="muted">White</p></article><article class="card" data-garment="zipup" data-color="Flower Gray">
+<img src="/products/zipup-flower-gray.jpg" alt="CLUTCH Zip-Up Hoodie — Flower Gray" loading="lazy">
+<h3>CLUTCH Zip-Up Hoodie</h3><p class="muted">Flower Gray</p></article><article class="card" data-garment="zipup" data-color="Navy Blue">
+<img src="/products/zipup-navy-blue.jpg" alt="CLUTCH Zip-Up Hoodie — Navy Blue" loading="lazy">
+<h3>CLUTCH Zip-Up Hoodie</h3><p class="muted">Navy Blue</p></article><article class="card" data-garment="zipup" data-color="Apricot">
+<img src="/products/zipup-apricot.jpg" alt="CLUTCH Zip-Up Hoodie — Apricot" loading="lazy">
+<h3>CLUTCH Zip-Up Hoodie</h3><p class="muted">Apricot</p></article><article class="card" data-garment="zipup" data-color="Light Purple">
+<img src="/products/zipup-light-purple.jpg" alt="CLUTCH Zip-Up Hoodie — Light Purple" loading="lazy">
+<h3>CLUTCH Zip-Up Hoodie</h3><p class="muted">Light Purple</p></article><article class="card" data-garment="zipup" data-color="Haze Blue">
+<img src="/products/zipup-haze-blue.jpg" alt="CLUTCH Zip-Up Hoodie — Haze Blue" loading="lazy">
+<h3>CLUTCH Zip-Up Hoodie</h3><p class="muted">Haze Blue</p></article><article class="card" data-garment="tee" data-color="Black">
+<img src="/products/tee-black.jpg" alt="CLUTCH Tee — Black" loading="lazy">
+<h3>CLUTCH Tee</h3><p class="muted">Black</p></article><article class="card" data-garment="tee" data-color="Pink">
+<img src="/products/tee-pink.jpg" alt="CLUTCH Tee — Pink" loading="lazy">
+<h3>CLUTCH Tee</h3><p class="muted">Pink</p></article><article class="card" data-garment="tee" data-color="Blue">
+<img src="/products/tee-blue.jpg" alt="CLUTCH Tee — Blue" loading="lazy">
+<h3>CLUTCH Tee</h3><p class="muted">Blue</p></article><article class="card" data-garment="tee" data-color="Dark Gray">
+<img src="/products/tee-dark-gray.jpg" alt="CLUTCH Tee — Dark Gray" loading="lazy">
+<h3>CLUTCH Tee</h3><p class="muted">Dark Gray</p></article><article class="card" data-garment="tee" data-color="Wine Red">
+<img src="/products/tee-wine-red.jpg" alt="CLUTCH Tee — Wine Red" loading="lazy">
+<h3>CLUTCH Tee</h3><p class="muted">Wine Red</p></article><article class="card" data-garment="tee" data-color="Coffee">
+<img src="/products/tee-coffee.jpg" alt="CLUTCH Tee — Coffee" loading="lazy">
+<h3>CLUTCH Tee</h3><p class="muted">Coffee</p></article><article class="card" data-garment="tee" data-color="Navy Blue">
+<img src="/products/tee-navy-blue.jpg" alt="CLUTCH Tee — Navy Blue" loading="lazy">
+<h3>CLUTCH Tee</h3><p class="muted">Navy Blue</p></article></div>
+</div></section></main>
+<div class="overlay" id="overlay" onclick="closeDrawer()"></div>
+<aside class="drawer" id="cart-drawer" aria-label="Cart">
+<h2>Your Cart</h2>
+<div id="cart-items"></div>
+<div style="margin-top:14px">
+<label><input type="radio" name="delivery" value="ship" checked> Ship (+$10 for shorts)</label><br>
+<label><input type="radio" name="delivery" value="pickup"> Free NYC pickup</label>
+<p class="note">Pickup is free in New York City — we arrange a time and place by DM.</p>
+</div>
+<p id="ship-row" class="note"></p>
+<p id="cart-total" style="font-weight:900;font-size:1.2rem"></p>
+<div id="checkout-box">
+<p><strong>Checkout is Greenlight only.</strong> No card, no Cash App, no cash.</p>
+<p><a class="btn" href="https://gl.me/u/qqMvQlZ6mTpb" target="_blank" rel="noopener">Pay with Greenlight</a></p>
+<p><button class="btn ghost" onclick="copySummary()">Copy order summary for DM</button></p>
+<p class="note">Then DM @clutchny1 on Instagram with your order summary to confirm. Discount code CLUTCH10 (10% off) is applied by hand in the DM — mention it when you order.</p>
+</div>
+<p style="margin-top:14px"><button class="btn ghost" onclick="closeDrawer()">Continue shopping</button></p>
+</aside>
+<footer class="site"><div class="wrap cols">
+<div><h3>CLUTCH — Built Different</h3><p class="muted">Streetwear from the Upper East Side, NYC.<br>Designed, sourced and shipped by one person.</p>
+<p class="socials"><a href="https://instagram.com/clutchny1">Instagram @clutchny1</a><a href="https://tiktok.com/@clutchnewyork6">TikTok @clutchnewyork6</a><a href="https://snapchat.com/add/clutchny1">Snapchat @clutchny1</a></p></div>
+<div><h3>Shop</h3><a href="/shop/">Shop</a><a href="/drop-001/">Drop 001</a><a href="/lookbook/">Lookbook</a><a href="/drop-002/">Drop 002</a><a href="/full-time-job/">Full Time Job</a></div>
+<div><h3>Help</h3><a href="/size-guide/">Size Guide</a><a href="/track/">Track Your Order</a><a href="/faq/">FAQ</a><a href="/privacy/">Privacy Policy</a><a href="/shipping-returns/">Shipping &amp; Returns</a><a href="/terms/">Terms of Service</a></div>
+<div><h3>Contact</h3><a href="mailto:clutchbuiltdifferent@gmail.com">clutchbuiltdifferent@gmail.com</a><a href="https://instagram.com/clutchny1">DM @clutchny1</a></div>
+</div></footer>
+<script src="/site.js"></script>
+</body>
+</html>
