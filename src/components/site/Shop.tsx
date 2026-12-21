@@ -59,7 +59,7 @@ export function ProductCard({ p, c, preview, onOrdered }: { p: Product; c: SiteC
 }
 
 function OrderDialog({ open, onOpenChange, p, size, c, preview, onOrdered }: { open: boolean; onOpenChange: (o: boolean) => void; p: Product; size: string; c: SiteContent; preview?: boolean; onOrdered?: () => void }) {
-  const [f, setF] = useState({ name: "", instagram: "", email: "", delivery: "ship", address: "", pay: "Greenlight", note: "" });
+  const [f, setF] = useState({ name: "", instagram: "", email: "", phone: "", delivery: "ship", addressLine: "", unit: "", city: "", state: "", zip: "", pay: "Greenlight", note: "" });
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
   const [done, setDone] = useState<{ number: number; total: number } | null>(null);
@@ -70,9 +70,10 @@ function OrderDialog({ open, onOpenChange, p, size, c, preview, onOrdered }: { o
     e.preventDefault();
     if (preview) { setErr("This is the editor preview — orders work on the real site."); return; }
     setBusy(true); setErr("");
+    const address = [f.addressLine, f.unit, [f.city, f.state, f.zip].filter(Boolean).join(", ")].filter(Boolean).join(", ");
     const { data, error } = await supabase.rpc("place_order", {
       _product_id: p.id, _size: size, _name: f.name, _instagram: f.instagram, _email: f.email,
-      _delivery: f.delivery, _address: f.address, _pay_method: f.pay, _note: f.note,
+      _delivery: f.delivery, _address: f.delivery === "ship" ? address : "", _pay_method: f.pay, _note: `${f.phone ? `Phone: ${f.phone}. ` : ""}${f.note}`,
     });
     setBusy(false);
     if (error) { setErr(error.message); return; }
@@ -98,14 +99,23 @@ function OrderDialog({ open, onOpenChange, p, size, c, preview, onOrdered }: { o
             <Field id="o-name" label="Your name"><Input id="o-name" required maxLength={100} value={f.name} onChange={set("name")} /></Field>
             <div className="grid grid-cols-2 gap-3">
               <Field id="o-ig" label="Instagram"><Input id="o-ig" placeholder="@you" value={f.instagram} onChange={set("instagram")} /></Field>
-              <Field id="o-email" label="Email"><Input id="o-email" type="email" value={f.email} onChange={set("email")} /></Field>
+              <Field id="o-email" label="Email"><Input id="o-email" type="email" required value={f.email} onChange={set("email")} /></Field>
             </div>
+            <Field id="o-phone" label="Phone"><Input id="o-phone" type="tel" required autoComplete="tel" value={f.phone} onChange={set("phone")} /></Field>
             <Field id="o-del" label="Delivery">
               <select id="o-del" value={f.delivery} onChange={set("delivery")} className="h-9 w-full rounded-md border border-input bg-background px-2 text-sm">
                 <option value="ship">Ship it ({money(p.shipping_cents)})</option><option value="pickup">Free pickup in NYC</option>
               </select>
             </Field>
-            {f.delivery === "ship" && <Field id="o-addr" label="Shipping address"><Textarea id="o-addr" required rows={2} maxLength={500} value={f.address} onChange={set("address")} /></Field>}
+            {f.delivery === "ship" && <>
+              <Field id="o-address" label="Street address"><Input id="o-address" required autoComplete="street-address" maxLength={200} value={f.addressLine} onChange={set("addressLine")} /></Field>
+              <Field id="o-unit" label="Apartment / unit (optional)"><Input id="o-unit" autoComplete="address-line2" maxLength={80} value={f.unit} onChange={set("unit")} /></Field>
+              <div className="grid grid-cols-3 gap-3">
+                <Field id="o-city" label="City"><Input id="o-city" required autoComplete="address-level2" value={f.city} onChange={set("city")} /></Field>
+                <Field id="o-state" label="State"><Input id="o-state" required autoComplete="address-level1" value={f.state} onChange={set("state")} /></Field>
+                <Field id="o-zip" label="ZIP code"><Input id="o-zip" required autoComplete="postal-code" inputMode="numeric" value={f.zip} onChange={set("zip")} /></Field>
+              </div>
+            </>}
             <Field id="o-pay" label="How you'll pay">
               <select id="o-pay" value={f.pay} onChange={set("pay")} className="h-9 w-full rounded-md border border-input bg-background px-2 text-sm">
                 <option>Greenlight</option><option>Cash App</option>{f.delivery === "pickup" && <option>Cash at pickup</option>}

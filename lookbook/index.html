@@ -15,7 +15,7 @@
 <meta name="twitter:description" content="The CLUTCH lookbook — shorts, hoodies, zip-ups and tees.">
 <meta name="twitter:image" content="https://clutchbuiltdifferent.com/products/front.jpg">
 <link rel="icon" type="image/png" href="/favicon.png">
-<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/styles.css?v=2026-12-21-checkout">
 </head>
 <body>
 <header class="site"><div class="nav">
@@ -92,8 +92,27 @@
 <p id="ship-row" class="note"></p>
 <p id="cart-total" style="font-weight:900;font-size:1.2rem"></p>
 <div id="checkout-box">
+<fieldset class="checkout-details">
+<legend>Checkout details</legend>
+<p class="note">Required to complete your order. We use this to confirm your Greenlight payment and delivery.</p>
+<label>Full name <input id="checkout-name" name="name" autocomplete="name" required maxlength="100"></label>
+<div class="checkout-grid">
+<label>Email <input id="checkout-email" name="email" type="email" autocomplete="email" required maxlength="160"></label>
+<label>Phone <input id="checkout-phone" name="phone" type="tel" autocomplete="tel" required maxlength="30"></label>
+</div>
+<div id="shipping-fields">
+<label>Street address <input id="checkout-address" name="address" autocomplete="street-address" maxlength="200"></label>
+<label>Apartment / unit <input id="checkout-unit" name="unit" autocomplete="address-line2" maxlength="80"></label>
+<div class="checkout-grid">
+<label>City <input id="checkout-city" name="city" autocomplete="address-level2" maxlength="80"></label>
+<label>State <input id="checkout-state" name="state" autocomplete="address-level1" maxlength="40"></label>
+</div>
+<label>ZIP code <input id="checkout-zip" name="zip" autocomplete="postal-code" inputmode="numeric" maxlength="16"></label>
+</div>
+<label>Order note <textarea id="checkout-note" name="note" rows="2" maxlength="500" placeholder="Optional delivery note"></textarea></label>
+</fieldset>
 <p><strong>Checkout is Greenlight only.</strong> No card, no Cash App, no cash.</p>
-<p><a class="btn" href="https://gl.me/u/qqMvQlZ6mTpb" target="_blank" rel="noopener">Pay with Greenlight</a></p>
+<p><a class="btn" href="https://gl.me/u/qqMvQlZ6mTpb" target="_blank" rel="noopener" onclick="return validateCheckout(event)">Pay with Greenlight</a></p>
 <p><button class="btn ghost" onclick="copySummary()">Copy order summary for DM</button></p>
 <p class="note">Then DM @clutchny1 on Instagram with your order summary to confirm. Discount code CLUTCH10 (10% off) is applied by hand in the DM — mention it when you order.</p>
 </div>
@@ -106,6 +125,6 @@
 <div><h3>Help</h3><a href="/size-guide/">Size Guide</a><a href="/track/">Track Your Order</a><a href="/faq/">FAQ</a><a href="/privacy/">Privacy Policy</a><a href="/shipping-returns/">Shipping &amp; Returns</a><a href="/terms/">Terms of Service</a></div>
 <div><h3>Contact</h3><a href="mailto:clutchbuiltdifferent@gmail.com">clutchbuiltdifferent@gmail.com</a><a href="https://instagram.com/clutchny1">DM @clutchny1</a></div>
 </div></footer>
-<script src="/site.js"></script>
+<script src="/site.js?v=2026-12-21-checkout"></script>
 </body>
 </html>

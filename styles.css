@@ -34,6 +34,13 @@ section.alt{background:#100f0d}
 .card h3{margin:10px 0 2px}
 .price{font-weight:900;font-size:1.15rem;color:var(--tan)}
 .card select,.card input,form select,form input,form textarea{width:100%;background:#0b0b0b;color:var(--ink);border:1px solid var(--line);padding:10px;margin-top:8px;font-size:1rem;border-radius:2px}
+.checkout-details{border:1px solid var(--line);padding:12px;margin:14px 0;color:var(--ink)}
+.checkout-details legend{padding:0 6px;font-weight:900;color:var(--tan);text-transform:uppercase;letter-spacing:.04em}
+.checkout-details label{display:block;margin:10px 0;color:var(--mut);font-size:.85rem}
+.checkout-details input,.checkout-details textarea{display:block;width:100%;background:#0b0b0b;color:var(--ink);border:1px solid var(--line);padding:9px;margin-top:5px;font-size:.95rem;border-radius:2px}
+.checkout-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.checkout-details input:invalid:not(:placeholder-shown){border-color:#a85d52}
+@media (max-width:420px){.checkout-grid{grid-template-columns:1fr}}
 .card .add{width:100%;margin-top:10px}
 .note{font-size:.9rem;color:var(--mut)}
 table{width:100%;border-collapse:collapse;margin-top:16px}
