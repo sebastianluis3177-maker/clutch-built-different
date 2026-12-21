@@ -91,3 +91,6 @@ summary{font-weight:900;text-transform:uppercase;cursor:pointer}
 .review-actions .btn{margin-top:12px}
 button:disabled{opacity:.55;cursor:wait}
 @media (max-width:600px){.drawer{padding:14px}.checkout-details{padding:10px}.checkout-grid{grid-template-columns:1fr}.checkout-details input,.checkout-details textarea{font-size:16px;padding:11px}.review-actions{display:grid;grid-template-columns:1fr}.review-actions .btn{width:100%;text-align:center}.payment-instructions{font-size:.85rem}.drawer .btn{min-height:46px}}
+.cart-btn{white-space:nowrap;flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;line-height:1.2}
+#cart-count-number{display:inline-block;min-width:1.2em;text-align:center}
+@media (max-width:600px){.nav{gap:10px;padding:10px 14px}.nav nav{order:3;width:100%;margin-left:0;gap:10px}.nav nav a{font-size:.75rem}.cart-btn{margin-left:auto}}
