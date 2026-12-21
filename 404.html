@@ -46,26 +46,32 @@
 <fieldset class="checkout-details">
 <legend>Checkout details</legend>
 <p class="note">Required to complete your order. We use this to confirm your Greenlight payment and delivery.</p>
-<label>Full name <input id="checkout-name" name="name" autocomplete="name" required maxlength="100"></label>
+<div id="checkout-error" class="checkout-error" role="alert" aria-live="polite"></div>
+<label>Full name <input id="checkout-name" name="name" autocomplete="name" required maxlength="100" placeholder="Your full name"></label>
 <div class="checkout-grid">
-<label>Email <input id="checkout-email" name="email" type="email" autocomplete="email" required maxlength="160"></label>
-<label>Phone <input id="checkout-phone" name="phone" type="tel" autocomplete="tel" required maxlength="30"></label>
+<label>Email <input id="checkout-email" name="email" type="email" autocomplete="email" required maxlength="160" placeholder="you@example.com"></label>
+<label>Phone <input id="checkout-phone" name="phone" type="tel" autocomplete="tel" required maxlength="30" placeholder="(555) 555-5555"></label>
 </div>
 <div id="shipping-fields">
-<label>Street address <input id="checkout-address" name="address" autocomplete="street-address" maxlength="200"></label>
-<label>Apartment / unit <input id="checkout-unit" name="unit" autocomplete="address-line2" maxlength="80"></label>
+<label>Street address <input id="checkout-address" name="address" autocomplete="street-address" maxlength="200" placeholder="Street address"></label>
+<label>Apartment / unit <span class="optional">optional</span><input id="checkout-unit" name="unit" autocomplete="address-line2" maxlength="80" placeholder="Apartment, floor, or unit"></label>
 <div class="checkout-grid">
-<label>City <input id="checkout-city" name="city" autocomplete="address-level2" maxlength="80"></label>
-<label>State <input id="checkout-state" name="state" autocomplete="address-level1" maxlength="40"></label>
+<label>City <input id="checkout-city" name="city" autocomplete="address-level2" maxlength="80" placeholder="City"></label>
+<label>State <input id="checkout-state" name="state" autocomplete="address-level1" maxlength="40" placeholder="State"></label>
 </div>
-<label>ZIP code <input id="checkout-zip" name="zip" autocomplete="postal-code" inputmode="numeric" maxlength="16"></label>
+<label>ZIP code <input id="checkout-zip" name="zip" autocomplete="postal-code" inputmode="numeric" maxlength="16" placeholder="ZIP code"></label>
 </div>
-<label>Order note <textarea id="checkout-note" name="note" rows="2" maxlength="500" placeholder="Optional delivery note"></textarea></label>
+<label>Order note <span class="optional">optional</span><textarea id="checkout-note" name="note" rows="2" maxlength="500" placeholder="Delivery note or anything we should know"></textarea></label>
 </fieldset>
-<p><strong>Checkout is Greenlight only.</strong> No card, no Cash App, no cash.</p>
-<p><a class="btn" href="https://gl.me/u/qqMvQlZ6mTpb" target="_blank" rel="noopener" onclick="return validateCheckout(event)">Pay with Greenlight</a></p>
-<p><button class="btn ghost" onclick="copySummary()">Copy order summary for DM</button></p>
-<p class="note">Then DM @clutchny1 on Instagram with your order summary to confirm. Discount code CLUTCH10 (10% off) is applied by hand in the DM — mention it when you order.</p>
+<div class="payment-instructions"><strong>Greenlight payment only</strong><span>No card, Cash App, or cash checkout here. Review your order first, then pay the confirmed total through Greenlight.</span></div>
+<p><a class="btn" href="https://gl.me/u/qqMvQlZ6mTpb" target="_blank" rel="noopener" onclick="return showCheckoutReview(event)">Review order &amp; continue</a></p>
+<div id="checkout-review" class="checkout-review" hidden>
+<h3>Review your order</h3>
+<pre id="checkout-review-text"></pre>
+<div class="review-actions"><a class="btn" href="https://gl.me/u/qqMvQlZ6mTpb" target="_blank" rel="noopener" onclick="return validateCheckout(event)">Pay with Greenlight</a><button class="btn ghost" type="button" onclick="copySummary(event)">Copy summary for DM</button></div>
+<p class="note">After paying, send the copied summary to <a href="https://instagram.com/clutchny1" target="_blank" rel="noopener">@clutchny1 on Instagram</a> so we can confirm your order.</p>
+</div>
+<p class="note">Discount code <strong>CLUTCH10</strong> (10% off) is applied by hand in the DM — mention it when you order.</p>
 </div>
 <p style="margin-top:14px"><button class="btn ghost" onclick="closeDrawer()">Continue shopping</button></p>
 </aside>
