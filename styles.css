@@ -170,6 +170,7 @@ summary{font-weight:900;text-transform:uppercase;cursor:pointer}
 .review-actions .btn{margin-top:12px}
 button:disabled{opacity:.55;cursor:wait}
 .page-copy{max-width:720px}
+.hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden;opacity:0}
 .bl-list{display:grid;gap:12px;margin:24px 0}
 .bl-list a{border:1px solid var(--line);padding:16px 18px;text-decoration:none;display:block;background:var(--card);color:var(--ink)}
 .bl-list a:hover{border-color:var(--tan)}
